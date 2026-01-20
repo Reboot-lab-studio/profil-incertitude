@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz : Quel est votre profil face à l'incertitude ?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0f1a;
+            --color-bg-card: #111827;
+            --color-bg-hover: #1f2937;
+            --color-primary: #f59e0b;
+            --color-primary-light: #fbbf24;
+            --color-primary-dark: #d97706;
+            --color-text: #f3f4f6;
+            --color-text-muted: #9ca3af;
+            --color-border: #374151;
+            --color-success: #10b981;
+            --color-analyste: #3b82f6;
+            --color-consultant: #8b5cf6;
+            --color-navigateur: #10b981;
+            --color-evitant: #ef4444;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 40px rgba(245, 158, 11, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        .progress-info span:last-child {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--color-bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary), var(--color-primary-light));
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Question card */
+        .question-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .question-text {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 1.75rem;
+            color: var(--color-text);
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            position: relative;
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 14px;
+            padding: 1.1rem 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--color-primary);
+            background: rgba(245, 158, 11, 0.05);
+            transform: translateX(4px);
+        }
+
+        .option.selected {
+            border-color: var(--color-primary);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .option-marker {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--color-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            transition: var(--transition);
+        }
+
+        .option:hover .option-marker {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .option.selected .option-marker {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1rem;
+            color: var(--color-text);
+            padding-top: 2px;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.9rem 1.75rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-card);
+            color: var(--color-text-muted);
+            border: 2px solid var(--color-border);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--color-bg-hover);
+            color: var(--color-text);
+            border-color: var(--color-text-muted);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Results */
+        .results-container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .result-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .result-card.analyste .result-icon { background: linear-gradient(135deg, var(--color-analyste), #1d4ed8); }
+        .result-card.consultant .result-icon { background: linear-gradient(135deg, var(--color-consultant), #6d28d9); }
+        .result-card.navigateur .result-icon { background: linear-gradient(135deg, var(--color-navigateur), #047857); }
+        .result-card.evitant .result-icon { background: linear-gradient(135deg, var(--color-evitant), #b91c1c); }
+
+        .result-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card.analyste .result-title { color: var(--color-analyste); }
+        .result-card.consultant .result-title { color: var(--color-consultant); }
+        .result-card.navigateur .result-title { color: var(--color-navigateur); }
+        .result-card.evitant .result-title { color: var(--color-evitant); }
+
+        .result-subtitle {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-description {
+            color: var(--color-text);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Scores breakdown */
+        .scores-section {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scores-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+        }
+
+        .score-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .score-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .score-value {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .score-bar {
+            height: 10px;
+            background: var(--color-bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+
+        .score-item.analyste .score-label,
+        .score-item.analyste .score-value { color: var(--color-analyste); }
+        .score-item.analyste .score-fill { background: var(--color-analyste); }
+
+        .score-item.consultant .score-label,
+        .score-item.consultant .score-value { color: var(--color-consultant); }
+        .score-item.consultant .score-fill { background: var(--color-consultant); }
+
+        .score-item.navigateur .score-label,
+        .score-item.navigateur .score-value { color: var(--color-navigateur); }
+        .score-item.navigateur .score-fill { background: var(--color-navigateur); }
+
+        .score-item.evitant .score-label,
+        .score-item.evitant .score-value { color: var(--color-evitant); }
+        .score-item.evitant .score-fill { background: var(--color-evitant); }
+
+        /* Tips section */
+        .tips-section {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .tips-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .tips-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .tips-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 20px;
+            border: 1px solid var(--color-border);
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-text {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hidden elements */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .result-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">🌫️</div>
+            <h1>Quel est votre profil face à l'incertitude ?</h1>
+            <p>10 questions pour découvrir votre style décisionnel et optimiser votre participation au Brouillard Challenge</p>
+        </header>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section">
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>Progression</span>
+                    <span id="progress-text">1 / 10</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card" id="question-card">
+                <span class="question-number" id="question-number">Question 1</span>
+                <p class="question-text" id="question-text"></p>
+                <div class="options" id="options-container"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="btn btn-secondary" id="btn-prev" disabled>
+                    ← Précédent
+                </button>
+                <button class="btn btn-primary" id="btn-next" disabled>
+                    Suivant →
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="results-container hidden">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const questions = [
+            {
+                text: "Face à une décision importante avec peu d'informations, vous avez tendance à :",
+                options: [
+                    { text: "Reporter jusqu'à avoir plus de données fiables", profile: "analyste" },
+                    { text: "Demander l'avis de plusieurs personnes de confiance", profile: "consultant" },
+                    { text: "Décider rapidement et ajuster ensuite si nécessaire", profile: "navigateur" },
+                    { text: "Déléguer la décision à quelqu'un de plus compétent", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Quand un projet prend une direction inattendue, vous ressentez plutôt :",
+                options: [
+                    { text: "De l'anxiété face à l'inconnu", profile: "analyste" },
+                    { text: "Le besoin de consulter l'équipe immédiatement", profile: "consultant" },
+                    { text: "De la curiosité et de l'excitation", profile: "navigateur" },
+                    { text: "L'envie de vous mettre en retrait", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Votre manager vous confie un projet avec des objectifs flous. Vous :",
+                options: [
+                    { text: "Demandez des clarifications détaillées avant de commencer", profile: "analyste" },
+                    { text: "Organisez une réunion avec toutes les parties prenantes", profile: "consultant" },
+                    { text: "Commencez avec une première version et itérez", profile: "navigateur" },
+                    { text: "Attendez que les choses se précisent d'elles-mêmes", profile: "evitant" }
+                ]
+            },
+            {
+                text: "En réunion, quand personne n'ose prendre position sur un sujet controversé :",
+                options: [
+                    { text: "Vous proposez d'analyser le sujet plus en profondeur", profile: "analyste" },
+                    { text: "Vous faites un tour de table pour recueillir les avis", profile: "consultant" },
+                    { text: "Vous exprimez votre point de vue pour lancer le débat", profile: "navigateur" },
+                    { text: "Vous restez silencieux et attendez que quelqu'un se lance", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Un client important change ses exigences à la dernière minute. Votre réaction :",
+                options: [
+                    { text: "Vous évaluez méthodiquement l'impact sur le planning", profile: "analyste" },
+                    { text: "Vous consultez votre équipe sur la meilleure approche", profile: "consultant" },
+                    { text: "Vous proposez immédiatement des solutions alternatives", profile: "navigateur" },
+                    { text: "Vous transmettez la demande à votre hiérarchie", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Quelle phrase vous correspond le mieux ?",
+                options: [
+                    { text: "Une décision bien analysée vaut mieux qu'une décision rapide", profile: "analyste" },
+                    { text: "Les meilleures décisions sont prises collectivement", profile: "consultant" },
+                    { text: "Une décision imparfaite vaut mieux que pas de décision", profile: "navigateur" },
+                    { text: "Certaines décisions se règlent d'elles-mêmes avec le temps", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Vous devez recruter rapidement mais aucun candidat n'est parfait. Vous :",
+                options: [
+                    { text: "Prolongez le processus jusqu'à trouver le bon profil", profile: "analyste" },
+                    { text: "Demandez l'avis de plusieurs collègues avant de trancher", profile: "consultant" },
+                    { text: "Choisissez le moins mauvais et misez sur sa progression", profile: "navigateur" },
+                    { text: "Proposez de faire appel à un cabinet de recrutement", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Après une décision qui s'avère être une erreur, vous vous dites :",
+                options: [
+                    { text: "J'aurais dû analyser plus de données", profile: "analyste" },
+                    { text: "J'aurais dû consulter plus de personnes", profile: "consultant" },
+                    { text: "Au moins j'ai appris quelque chose pour la prochaine fois", profile: "navigateur" },
+                    { text: "Je n'aurais jamais dû m'en mêler", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Face à deux options également valables, vous préférez :",
+                options: [
+                    { text: "Approfondir l'analyse pour trouver un critère différenciant", profile: "analyste" },
+                    { text: "Demander à quelqu'un d'extérieur de trancher", profile: "consultant" },
+                    { text: "Choisir l'une des deux et avancer", profile: "navigateur" },
+                    { text: "Reporter la décision en espérant qu'une option s'impose", profile: "evitant" }
+                ]
+            },
+            {
+                text: "Comment décririez-vous votre rapport à l'incertitude ?",
+                options: [
+                    { text: "Elle me pousse à chercher plus d'informations", profile: "analyste" },
+                    { text: "Elle me pousse à chercher du soutien auprès des autres", profile: "consultant" },
+                    { text: "Elle me stimule et me met en mouvement", profile: "navigateur" },
+                    { text: "Elle me paralyse et m'épuise", profile: "evitant" }
+                ]
+            }
+        ];
+
+        // Profile descriptions
+        const profiles = {
+            analyste: {
+                title: "L'Analyste Prudent",
+                subtitle: "La rigueur comme boussole",
+                icon: "🔍",
+                description: "Vous avez un besoin élevé de certitude avant de vous engager. Votre force réside dans votre capacité à structurer l'information et à anticiper les risques. Cependant, dans un monde qui accélère, votre quête de données exhaustives peut parfois vous ralentir. Le Brouillard Challenge vous aidera à identifier le seuil d'information « suffisant » et à développer votre confiance dans des décisions moins documentées.",
+                tips: [
+                    "Fixez-vous des limites de temps pour vos analyses",
+                    "Acceptez que 80% d'information peut suffire pour 80% des décisions",
+                    "Distinguez les décisions réversibles (où l'erreur est acceptable) des irréversibles",
+                    "Pratiquez la prise de décision rapide sur des enjeux mineurs"
+                ]
+            },
+            consultant: {
+                title: "Le Consultant Perpétuel",
+                subtitle: "La force du collectif",
+                icon: "🤝",
+                description: "Vous valorisez la validation externe et l'intelligence collective. Cette approche vous protège et enrichit vos décisions de perspectives variées. Toutefois, elle peut créer une dépendance aux autres et diluer votre responsabilité. Le Brouillard Challenge vous permettra de développer votre capacité à assumer seul une décision quand c'est nécessaire, tout en conservant votre précieuse aptitude à fédérer.",
+                tips: [
+                    "Prenez une décision seul avant de consulter les autres",
+                    "Identifiez les décisions qui ne nécessitent pas de consensus",
+                    "Limitez le nombre de personnes consultées selon l'importance de l'enjeu",
+                    "Assumez publiquement vos choix, même impopulaires"
+                ]
+            },
+            navigateur: {
+                title: "Le Navigateur Agile",
+                subtitle: "L'action comme philosophie",
+                icon: "🧭",
+                description: "Félicitations ! Vous êtes naturellement à l'aise dans l'incertitude. Vous savez que l'action génère de l'information que la réflexion ne peut produire. Votre défi est de transmettre cette agilité à votre entourage et d'éviter que votre rapidité ne soit perçue comme de l'impulsivité. Le Brouillard Challenge vous permettra d'affiner encore votre intuition et de devenir un modèle pour votre équipe.",
+                tips: [
+                    "Partagez votre processus de réflexion avec les autres",
+                    "Documentez vos apprentissages pour créer une culture d'équipe",
+                    "Accompagnez les profils plus prudents dans leur développement",
+                    "Veillez à ne pas confondre vitesse et précipitation"
+                ]
+            },
+            evitant: {
+                title: "L'Évitant Discret",
+                subtitle: "La prudence comme refuge",
+                icon: "🛡️",
+                description: "L'incertitude vous pèse et vous avez développé des stratégies pour la contourner plutôt que l'affronter. Cette posture vous protège à court terme mais limite votre impact et votre progression. La bonne nouvelle : cette tendance n'est pas une fatalité. Le Brouillard Challenge, pratiqué dans un environnement bienveillant, vous permettra de reprendre confiance progressivement et de découvrir que l'erreur n'est pas aussi catastrophique que vous le craignez.",
+                tips: [
+                    "Commencez par des décisions à faible enjeu pour vous entraîner",
+                    "Identifiez ce qui vous fait vraiment peur dans la prise de décision",
+                    "Célébrez chaque décision prise, quel que soit le résultat",
+                    "Trouvez un mentor qui peut vous accompagner avec bienveillance"
+                ]
+            }
+        };
+
+        // State
+        let currentQuestion = 0;
+        let answers = {};
+        let scores = { analyste: 0, consultant: 0, navigateur: 0, evitant: 0 };
+
+        // DOM Elements
+        const quizSection = document.getElementById('quiz-section');
+        const resultsSection = document.getElementById('results-section');
+        const questionCard = document.getElementById('question-card');
+        const questionNumber = document.getElementById('question-number');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        // Initialize
+        function init() {
+            renderQuestion();
+            btnPrev.addEventListener('click', prevQuestion);
+            btnNext.addEventListener('click', nextQuestion);
+        }
+
+        // Render current question
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            
+            // Update question display
+            questionNumber.textContent = `Question ${currentQuestion + 1}`;
+            questionText.textContent = question.text;
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `${currentQuestion + 1} / ${questions.length}`;
+            
+            // Render options
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            question.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                if (answers[currentQuestion] === index) {
+                    optionEl.classList.add('selected');
+                }
+                
+                optionEl.innerHTML = `
+                    <div class="option-marker">${letters[index]}</div>
+                    <div class="option-text">${option.text}</div>
+                `;
+                
+                optionEl.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            // Update navigation buttons
+            btnPrev.disabled = currentQuestion === 0;
+            updateNextButton();
+            
+            // Animation
+            questionCard.style.animation = 'none';
+            questionCard.offsetHeight; // Trigger reflow
+            questionCard.style.animation = 'slideIn 0.5s ease-out';
+        }
+
+        // Select option
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+            
+            // Update UI
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+            });
+            
+            updateNextButton();
+        }
+
+        // Update next button state and text
+        function updateNextButton() {
+            const hasAnswer = answers[currentQuestion] !== undefined;
+            btnNext.disabled = !hasAnswer;
+            
+            if (currentQuestion === questions.length - 1) {
+                btnNext.innerHTML = 'Voir mes résultats →';
+            } else {
+                btnNext.innerHTML = 'Suivant →';
+            }
+        }
+
+        // Previous question
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        // Next question or show results
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) return;
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                calculateResults();
+                showResults();
+            }
+        }
+
+        // Calculate results
+        function calculateResults() {
+            scores = { analyste: 0, consultant: 0, navigateur: 0, evitant: 0 };
+            
+            Object.entries(answers).forEach(([questionIndex, answerIndex]) => {
+                const profile = questions[questionIndex].options[answerIndex].profile;
+                scores[profile]++;
+            });
+        }
+
+        // Show results
+        function showResults() {
+            quizSection.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            
+            // Find dominant profile
+            const maxScore = Math.max(...Object.values(scores));
+            const dominantProfile = Object.keys(scores).find(key => scores[key] === maxScore);
+            const profile = profiles[dominantProfile];
+            
+            // Calculate percentages
+            const total = questions.length;
+            const percentages = {};
+            Object.entries(scores).forEach(([key, value]) => {
+                percentages[key] = Math.round((value / total) * 100);
+            });
+            
+            resultsSection.innerHTML = `
+                <div class="result-card ${dominantProfile}">
+                    <div class="result-icon">${profile.icon}</div>
+                    <h2 class="result-title">${profile.title}</h2>
+                    <p class="result-subtitle">${profile.subtitle}</p>
+                    <p class="result-description">${profile.description}</p>
+                </div>
+                
+                <div class="scores-section">
+                    <h3 class="scores-title">📊 Répartition de vos tendances</h3>
+                    
+                    <div class="score-item analyste">
+                        <div class="score-header">
+                            <span class="score-label">🔍 Analyste Prudent</span>
+                            <span class="score-value">${percentages.analyste}%</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="score-item consultant">
+                        <div class="score-header">
+                            <span class="score-label">🤝 Consultant Perpétuel</span>
+                            <span class="score-value">${percentages.consultant}%</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="score-item navigateur">
+                        <div class="score-header">
+                            <span class="score-label">🧭 Navigateur Agile</span>
+                            <span class="score-value">${percentages.navigateur}%</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="score-item evitant">
+                        <div class="score-header">
+                            <span class="score-label">🛡️ Évitant Discret</span>
+                            <span class="score-value">${percentages.evitant}%</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h3 class="tips-title">💡 Conseils pour le Brouillard Challenge</h3>
+                    <ul class="tips-list">
+                        ${profile.tips.map(tip => `<li>${tip}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="cta-section">
+                    <h3 class="cta-title">Prêt à vous entraîner ?</h3>
+                    <p class="cta-text">Le Brouillard Challenge vous attend. Développez votre muscle décisionnel !</p>
+                    <button class="btn btn-primary" onclick="restartQuiz()">
+                        🔄 Refaire le test
+                    </button>
+                </div>
+            `;
+            
+            // Animate score bars
+            setTimeout(() => {
+                document.querySelectorAll('.score-fill').forEach((bar, index) => {
+                    const profiles = ['analyste', 'consultant', 'navigateur', 'evitant'];
+                    bar.style.width = `${percentages[profiles[index]]}%`;
+                });
+            }, 300);
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = {};
+            scores = { analyste: 0, consultant: 0, navigateur: 0, evitant: 0 };
+            
+            resultsSection.classList.add('hidden');
+            quizSection.classList.remove('hidden');
+            
+            renderQuestion();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Start
+        init();
+    </script>
+</body>
+</html>
